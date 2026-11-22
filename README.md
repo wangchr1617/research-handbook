@@ -23,16 +23,16 @@ ALKEMIE 课题组共建的科研学习手册。从配置环境、提交第一份
 
 | 新增日期 | 笔记 | 主题 |
 | --- | --- | --- |
-| 2026-11-16 | [DeerFlow 智能体框架与 Archeos](notes/后端工程/交付与实战/DeerFlow智能体框架与Archeos.md) | 后端工程 |
-| 2026-11-16 | [Docker 与 Kubernetes 企业迁移部署](notes/后端工程/交付与实战/Docker与Kubernetes企业迁移部署.md) | 后端工程 |
-| 2026-11-08 | [Packmol 盐溶液与电荷平衡](notes/Packmol/Packmol盐溶液与电荷平衡.md) | Packmol |
-| 2026-11-08 | [Quantum ESPRESSO 能带与态密度](notes/Quantum%20ESPRESSO/QE能带与态密度.md) | Quantum ESPRESSO |
-| 2026-11-08 | [环境依赖 SK 的应变能带验证](notes/机器学习紧束缚模型/环境依赖SK/环境依赖SK的应变能带验证.md) | 环境依赖 SK |
-| 2026-11-08 | [含 SOC 哈密顿量的能带验收](notes/机器学习哈密顿量/自旋与扩展/含SOC哈密顿量的能带验收.md) | 自旋与扩展 |
-| 2026-11-08 | [铁电极化分支与薄膜响应](notes/材料应用/铁电与介电/铁电极化分支与薄膜响应.md) | 铁电与介电 |
-| 2026-11-08 | [合金弹性与空位迁移的模型验证](notes/材料应用/金属与合金/合金弹性与空位迁移的模型验证.md) | 金属与合金 |
-| 2026-11-08 | [磁各向异性能与易磁化轴](notes/材料应用/磁性与自旋/磁各向异性能与易磁化轴.md) | 磁性与自旋 |
-| 2026-11-08 | [热电输运张量与 ZT 的对照](notes/材料应用/热电/热电输运张量与ZT的对照.md) | 热电 |
+| 2026-11-22 | [NEP 解析梯度与多 GPU 训练](notes/GPUMD/NEP解析梯度与多GPU训练.md) | GPUMD 与 NEP |
+| 2026-11-22 | [声子热输运的热膨胀与散射对照](notes/GPUMD/声子热输运的热膨胀与散射对照.md) | GPUMD 与 NEP |
+| 2026-11-22 | [GPUMD 与声子 BTE 的热导率对照](notes/GPUMD/GPUMD与声子BTE的热导率对照.md) | GPUMD 与 NEP |
+| 2026-11-22 | [NEP 整组留出与增量选样](notes/GPUMD/NEP整组留出与增量选样.md) | GPUMD 与 NEP |
+| 2026-11-20 | [CP2K AIMD 离子均方位移](notes/CP2K/动力学与反应/CP2KAIMD离子均方位移.md) | CP2K |
+| 2026-11-20 | [CP2K 空位迁移路径](notes/CP2K/动力学与反应/CP2K空位迁移路径.md) | CP2K |
+| 2026-11-20 | [CP2K SCCS 隐式溶剂](notes/CP2K/电子结构与响应/CP2KSCCS隐式溶剂.md) | CP2K |
+| 2026-11-20 | [CP2K 嵌锂电压与组成凸包](notes/CP2K/电子结构与响应/CP2K嵌锂电压与组成凸包.md) | CP2K |
+| 2026-11-20 | [CP2K 恒电势单点](notes/CP2K/电子结构与响应/CP2K恒电势单点.md) | CP2K |
+| 2026-11-20 | [CP2K 点缺陷形成能](notes/CP2K/电子结构与响应/CP2K点缺陷形成能.md) | CP2K |
 
 ## 目录导航
 
