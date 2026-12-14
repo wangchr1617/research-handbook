@@ -5,6 +5,7 @@
 | 公式实验台 | [打开交互演示](https://wangchr1617.github.io/research-handbook/) · [页面源码与离线用法](../docs/README.md) |
 | 笔记公式配图 | [公式配图与对应笔记](formula-figures/README.md) |
 | 材料应用 | [十类材料问题的输入、运行与后处理](materials/README.md) |
+| 材料物理与模型验证 | [电子态、微调、热输运、晶格响应和电解质的 CPU 算例](physics-checks/README.md) |
 | RMSE 数据分析入门 | [数据、脚本与预期输出](rmse/README.md) |
 | 显式溶剂壳层与 GB 模型 | [甲烷水球、完整分子提取与双电荷核函数](solvent-shell/README.md) |
 | Packmol 周期与原子分区 | [周期水盒、定向水层及最小镜像检查](packmol-regions/README.md) |

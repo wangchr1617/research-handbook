@@ -14,7 +14,7 @@
 | [描述符与基函数](描述符与基函数/README.md) | BP、GAP/SOAP、MTP 与 ACE，理解局域环境怎样编码 |
 | [局域神经网络](局域神经网络/README.md) | DP 与 NEP，比较学习表示、紧凑网络与训练生态 |
 | [等变图神经网络](等变图神经网络/README.md) | 等变性入门，NequIP、MACE 与 Allegro |
-| [通用基础势](通用基础势/README.md) | M3GNet、CHGNet、MACE-MP/OFF、MatterSim、Orb 与 UMA |
+| [通用基础势](通用基础势/README.md) | M3GNet、CHGNet、MACE-MP/OFF、MatterSim、Orb、UMA 及微调与物性验证 |
 
 初学者建议先读[势函数数学基础](基础与比较/势函数的学习对象与数学基础.md)，再看 BP → DP/NEP → 等变性 → 三种等变模型；已有训练经验时可从[数据与主动学习](基础与比较/数据与主动学习.md)和[通用势选型](通用基础势/通用势的预训练与选型.md)进入。
 

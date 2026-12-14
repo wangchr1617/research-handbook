@@ -2,7 +2,7 @@
 
 角度限制三体关联（angular-limited three-body correlation，ALTBC）考察近共线的三个原子：以 B 为中心，同时记录两侧 A–B 和 B–C 的距离。它回答的是：**同一局域环境中，一侧距离较短时，另一侧是否倾向于较长？** RDF 把原子对距离分别累积，ALTBC 则保留这两段距离的关联，适合分析 GeTe 等相变材料中的局域长短键交替。
 
-本文使用 [altbc_analyzer 远程仓库](https://github.com/wangchr1617/altbc_analyzer)，接口按 0.2.0、提交 `26ae0ca0e9991340a92d0dd0b44064fba12316b8` 核对。程序读取原子坐标并输出距离对直方图；电子机制需结合文献及电子结构计算讨论。相变轨迹的准备见[从 GeTe 熔融淬火到晶化判据](相变存储：从GeTe熔融淬火到晶化判据.md)。
+本文使用 [altbc_analyzer 远程仓库](https://github.com/wangchr1617/altbc_analyzer)，接口按 0.2.0、提交 `9415da17c87a7e40b5d53405e5b17a4c29904ad2` 核对。程序读取原子坐标并输出距离对直方图；电子机制需结合文献及电子结构计算讨论。相变轨迹的准备见[从 GeTe 熔融淬火到晶化判据](相变存储：从GeTe熔融淬火到晶化判据.md)。
 
 ## 一、从 Peierls 畸变到局域长短键
 
@@ -26,6 +26,8 @@ $$
 在 GeTe 中，Wang 等通过 DFT、机器学习势分子动力学和时间分辨 COHP 分析，将局域电子重排与 PJTE 联系起来。该工作讨论的是晶体铁电相变，不能直接替代非晶—晶态存储切换的动力学解释。[Wang 等，2026](https://doi.org/10.1103/w7ll-dsct)
 
 Peierls 图像强调延展体系的电子—晶格失稳，PJTE 图像强调电子态间的振电耦合；两者都可用于讨论特定体系中的低对称结构，但需要与相应能量、电子态和振动证据对应。**ALTBC 提供的是局域几何统计**：离对角分布可支持长短距离关联的判断，机制归因还需畸变能量曲线、声子、轨道或成键分析。
+
+若要从长短键继续追问能量收益，可以运行[半填充链的 Peierls 畸变算例](../../固体物理基础/Peierls畸变与晶体中的长短键.md)，比较带隙增大时电子能和弹性能的变化。
 
 ## 二、ALTBC 图如何定义、如何读
 
@@ -85,7 +87,7 @@ ALTBC 对整体转动不敏感，却也丢失了畸变方向。因此，局域�
 git clone https://github.com/wangchr1617/altbc_analyzer.git
 cd altbc_analyzer
 # 固定到本文核对的版本；需要新功能时再主动更新。
-git checkout 26ae0ca0e9991340a92d0dd0b44064fba12316b8
+git checkout 9415da17c87a7e40b5d53405e5b17a4c29904ad2
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install .
@@ -95,7 +97,7 @@ altbc --help
 下列相对路径都从 `altbc_analyzer` 仓库根目录出发。先用项目提供的结构分析 **Te–Ge–Te**：
 
 ```bash
-altbc example/POSCAR --center Ge --neighbor Te \
+altbc examples/POSCAR --center Ge --neighbor Te \
   --cutoff 4.0 --theta-min 155 --theta-max 180 \
   --xmin 2.5 --xmax 3.8 --bin-width 0.02 \
   --mode counts --normalization per_center --dpi 600 \
@@ -107,7 +109,7 @@ altbc example/POSCAR --center Ge --neighbor Te \
 轨迹使用 ASE 可读的多帧文件，例如项目的扩展 XYZ：
 
 ```bash
-altbc example/test.xyz --trajectory --stride 1 \
+altbc examples/trajectory.xyz --trajectory --stride 1 \
   --center Ge --neighbor Te \
   --cutoff 4.0 --theta-min 155 --theta-max 180 \
   --xmin 2.5 --xmax 3.8 --bin-width 0.02 \
@@ -127,6 +129,18 @@ altbc example/test.xyz --trajectory --stride 1 \
 
 每次命令输出同名的 `.png`、`.npz` 和 `.json`。NPZ 保留原始网格、格边界和分析元数据；JSON 给出帧数、中心观察数、角窗内有序三体数及窗口内外计数等摘要。图片为无平滑直方图，`--log` 只改变颜色标度。
 
+### 收窄角窗，减少的是哪批计数
+
+把上面第一条结构命令中的 `--theta-min 155` 改成 `--theta-min 170`，同时把输出名改成 `outputs/structure_ge_te_170.png`，其余参数保持不变。对照同一提交中的[结构文件](https://github.com/wangchr1617/altbc_analyzer/blob/9415da17c87a7e40b5d53405e5b17a4c29904ad2/examples/POSCAR)和[轨迹文件](https://github.com/wangchr1617/altbc_analyzer/blob/9415da17c87a7e40b5d53405e5b17a4c29904ad2/examples/trajectory.xyz)，按上述命令可得到下表。
+
+| 输入 | 角窗 | 中心观察数 | 窗内有序计数 | 窗外有序计数 | 每中心窗内计数 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 单结构 | 155–180° | 6912 | 41472 | 0 | 6.000 |
+| 同一结构 | 170–180° | 6912 | 20288 | 0 | 2.935 |
+| 200 帧轨迹 | 155–180° | 57800 | 338258 | 2352 | 5.852 |
+
+最后一列用 `in_range_triplets / center_observations` 计算。表里的窗外指通过角度与邻居筛选后落在**距离网格**外。前两行相差的 21184 个有序计数在角度筛选时就被排除了，距离窗外计数仍为零。第三行用于核对多帧累积，中心观察数已经把各帧加在一起，无需再除以 200。两个输入的原子数和结构不同，不宜把行间差异直接解释成温度效应。
+
 ## 四、Python 接口与结果检查
 
 下面是与结构命令对应的脚本片段；从仓库根目录运行，或把输入路径换成自己的结构文件。
@@ -141,11 +155,11 @@ import numpy as np
 from ase.io import read
 from altbc_analyzer import ALTBCAnalyzer
 
-atoms = read("example/POSCAR")
+atoms = read("examples/POSCAR")
 print("PBC:", atoms.pbc, "cell (Å):", atoms.cell.array)
 
 analyzer = ALTBCAnalyzer(
-    "example/POSCAR",
+    "examples/POSCAR",
     center_element="Ge",
     neighbor_element="Te",
     apply_mic=True,
@@ -175,7 +189,7 @@ with np.load("outputs/python_ge_te.npz", allow_pickle=False) as data:
     print("grid shape:", data["grid"].shape)
 ```
 
-Python 中处理轨迹时，改为输入 `example/test.xyz`，增加 `filetype="MultiSystem", frame_interval=1`。库接口默认 `frame_interval=10`、`grid_size=0.001` Å；CLI 默认 stride 为 1、bin width 为 0.02 Å，复现实验时应显式填写。
+Python 中处理轨迹时，改为输入 `examples/trajectory.xyz`，增加 `filetype="MultiSystem", frame_interval=1`。库接口默认 `frame_interval=10`、`grid_size=0.001` Å；CLI 默认 stride 为 1、bin width 为 0.02 Å，复现实验时应显式填写。
 
 `compute_grid()` 逐帧累积，适合较长轨迹；`compute_altbc()` 返回逐三体表，包含 `A/B/C`、`AB/BC`、`angle_ABC`、源帧编号和 A/C 相对 B 的周期像平移列，可用于核查峰对应的局域环境，但会占用更多内存。
 
@@ -192,8 +206,8 @@ Python 中处理轨迹时，改为输入 `example/test.xyz`，增加 `filetype="
 
 ## 五、源码与延伸阅读
 
-- [核心统计与归一化实现](https://github.com/wangchr1617/altbc_analyzer/blob/26ae0ca0e9991340a92d0dd0b44064fba12316b8/altbc_analyzer/altbc_analyzer.py)：三体筛选、有序计数、网格及元数据输出。
-- [周期邻居几何实现](https://github.com/wangchr1617/altbc_analyzer/blob/26ae0ca0e9991340a92d0dd0b44064fba12316b8/altbc_analyzer/neighbor_list.py)与[命令行参数](https://github.com/wangchr1617/altbc_analyzer/blob/26ae0ca0e9991340a92d0dd0b44064fba12316b8/altbc_analyzer/__main__.py)。
-- [项目 Notebook](https://github.com/wangchr1617/altbc_analyzer/blob/26ae0ca0e9991340a92d0dd0b44064fba12316b8/example/quickstart.ipynb)：继续尝试结构和轨迹分析；使用该项目发表工作时，按仓库说明引用其指定论文。
+- [核心统计与归一化实现](https://github.com/wangchr1617/altbc_analyzer/blob/9415da17c87a7e40b5d53405e5b17a4c29904ad2/src/altbc_analyzer/altbc_analyzer.py)：三体筛选、有序计数、网格及元数据输出。
+- [周期邻居几何实现](https://github.com/wangchr1617/altbc_analyzer/blob/9415da17c87a7e40b5d53405e5b17a4c29904ad2/src/altbc_analyzer/neighbor_list.py)与[命令行参数](https://github.com/wangchr1617/altbc_analyzer/blob/9415da17c87a7e40b5d53405e5b17a4c29904ad2/src/altbc_analyzer/__main__.py)。
+- [项目 Notebook](https://github.com/wangchr1617/altbc_analyzer/blob/9415da17c87a7e40b5d53405e5b17a4c29904ad2/examples/quickstart.ipynb)：继续尝试结构和轨迹分析；使用该项目发表工作时，按仓库说明引用其指定论文。
 
 返回[相变存储](README.md)。
